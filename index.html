@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<!-- Krishna Cinema (c) 2026 Nagaraj Pattar. All rights reserved. ID: KC-NP-7Q4X9M2 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KRISHNA CINEMA — 3D Virtual Movie Theatre</title>
+  <meta name="description" content="Walk from the street through the ticket lobby into a 3D cinema hall with Dress Circle and Balcony seating, 5 selectable screen shapes, and local video & audio playback." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="cover.css?v=8" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Velvet Curtain Transition Overlay -->
+  <div class="curtain-overlay" id="curtainOverlay" aria-hidden="true">
+    <div class="curtain curtain-left"></div>
+    <div class="curtain curtain-right"></div>
+    <div class="curtain-message">
+      <div class="projector-loader"></div>
+      <p class="mono-kicker">NOW ENTERING</p>
+      <h2>Krishna Cinema</h2>
+      <p class="curtain-hint">Opening the 3D street, lobby &amp; screening hall…</p>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="navbar" id="navbar">
+    <a href="#top" class="brand" aria-label="Krishna Cinema Home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" fill="none">
+          <rect x="2" y="5" width="24" height="18" rx="3" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M11.5 10.2L18.5 14L11.5 17.8V10.2Z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-text">KRISHNA <strong>CINEMA</strong></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="#journey">Walk-Through</a>
+      <a href="#features">Features</a>
+      <a href="#controls">Controls</a>
+    </nav>
+
+    <button class="btn btn-gold btn-sm enter-trigger" type="button">
+      <span>Enter Theatre</span>
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-photo" aria-hidden="true"></div>
+      <div class="hero-photo-vignette" aria-hidden="true"></div>
+      <canvas id="cinemaCanvas" aria-hidden="true"></canvas>
+      <div class="spotlight-center" aria-hidden="true"></div>
+
+      <!-- Subtle architectural viewframe -->
+      <div class="hero-frame" aria-hidden="true">
+        <span class="corner tl"></span>
+        <span class="corner tr"></span>
+        <span class="corner bl"></span>
+        <span class="corner br"></span>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>VIRTUAL 3D MOVIE THEATRE</span>
+        </div>
+
+        <h1 class="hero-title">
+          Krishna<br />
+          <span class="title-accent">Cinema.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Walk from the night street through the ticket lobby into a 3D hall with
+          Dress Circle &amp; Balcony seating, five screen shapes, and local video &amp; audio playback.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn btn-gold btn-lg enter-trigger" type="button">
+            <span>Enter Theatre</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <a href="#features" class="btn btn-glass btn-lg">
+            <span>Explore Features</span>
+          </a>
+        </div>
+
+        <div class="hero-specs">
+          <div class="spec-item">
+            <span class="spec-value">5</span>
+            <span class="spec-label">Screen Formats</span>
+          </div>
+          <div class="spec-sep" aria-hidden="true"></div>
+          <div class="spec-item">
+            <span class="spec-value">2 Tiers</span>
+            <span class="spec-label">Dress Circle &amp; Balcony</span>
+          </div>
+          <div class="spec-sep" aria-hidden="true"></div>
+          <div class="spec-item">
+            <span class="spec-value">AC-3 / DTS</span>
+            <span class="spec-label">Built-In Audio Decoders</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#journey" class="scroll-cue" aria-label="Scroll to walk-through">
+        <span>Scroll</span>
+        <span class="scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- WALK-THROUGH JOURNEY -->
+    <section class="section" id="journey">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="mono-kicker">01 · WALK-THROUGH FLOW</p>
+          <h2>From Street to Your Seat</h2>
+          <p class="section-desc">
+            Every step inside Krishna Cinema is built as a connected 3D space.
+          </p>
+        </div>
+
+        <div class="journey-track reveal">
+          <article class="journey-step">
+            <span class="step-index">01</span>
+            <h3>Street &amp; Red Carpet</h3>
+            <p>Start outside under the night sky with lamp posts, trees, and the entrance carpet leading straight to the building.</p>
+          </article>
+
+          <article class="journey-step">
+            <span class="step-index">02</span>
+            <h3>Ticket Lobby, Popcorn &amp; Booth</h3>
+            <p>Visit the ticket counter, popcorn stall, 70 framed portraits of Kannada actors &amp; actresses, and the dedicated Projector Room door.</p>
+          </article>
+
+          <article class="journey-step">
+            <span class="step-index">03</span>
+            <h3>Stairs &amp; Seat Map</h3>
+            <p>Climb up into the Dress Circle or take the dedicated side stairway to the Balcony, then pick any open seat.</p>
+          </article>
+
+          <article class="journey-step">
+            <span class="step-index">04</span>
+            <h3>Big-Screen Playback</h3>
+            <p>Choose or drop a local video or audio file, adjust the curve and lights, and stand up to walk around anytime.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE FEATURES BENTO GRID -->
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="mono-kicker">02 · INSIDE THE PROJECT</p>
+          <h2>Everything Built Into Krishna Cinema</h2>
+          <p class="section-desc">
+            Accurate highlights directly from the 3D hall, lobby, and media engine.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Wide card: 5 Screen Formats -->
+          <article class="bento-card bento-wide reveal">
+            <div class="card-top">
+              <span class="card-tag">VIEW3D ENGINE</span>
+              <h3>5 Selectable Screen Formats</h3>
+              <p>Switch between screen shapes on the fly, and fine-tune the Curve, Height, Width, and Zoom sliders.</p>
+            </div>
+            <div class="format-strip" aria-label="Included screen formats">
+              <div class="format-chip">
+                <svg viewBox="0 0 48 30" fill="currentColor" aria-hidden="true"><path d="M3 5Q24 10 45 5V25Q24 20 3 25Z"/></svg>
+                <span>Classic curve</span>
+              </div>
+              <div class="format-chip">
+                <svg viewBox="0 0 48 30" fill="currentColor" aria-hidden="true"><path d="M7 6Q24 10 41 6Q45 5 45 9V21Q45 25 41 24Q24 20 7 24Q3 25 3 21V9Q3 5 7 6Z"/></svg>
+                <span>Rounded</span>
+              </div>
+              <div class="format-chip">
+                <svg viewBox="0 0 48 30" fill="currentColor" aria-hidden="true"><path d="M4 6H44V24H4Z"/></svg>
+                <span>Flat</span>
+              </div>
+              <div class="format-chip">
+                <svg viewBox="0 0 48 30" fill="currentColor" aria-hidden="true"><path d="M14 3H34Q40 3 40 9V21Q40 27 34 27H14Q8 27 8 21V9Q8 3 14 3Z"/></svg>
+                <span>Old talkies</span>
+              </div>
+              <div class="format-chip">
+                <svg viewBox="0 0 48 30" fill="currentColor" aria-hidden="true"><path d="M6 1Q24 5 42 1V29Q24 25 6 29Z"/></svg>
+                <span>IMAX</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Local Media Playback -->
+          <article class="bento-card reveal">
+            <span class="card-tag">MEDIA PLAYER</span>
+            <h3>Device Video &amp; Audio</h3>
+            <p>Choose or drag-and-drop multiple files from your device — including <code>MP4</code>, <code>MKV</code>, <code>MOV</code>, <code>MP3</code>, <code>FLAC</code>, <code>WAV</code>, and more — with playlist Next, subtitle files (<code>SRT</code>, <code>VTT</code>) &amp; built-in decoder fallback.</p>
+          </article>
+
+          <!-- Audio & Acoustics -->
+          <article class="bento-card reveal">
+            <span class="card-tag">SOUND SYSTEM</span>
+            <h3>AC-3, DTS &amp; Seat Sound</h3>
+            <p>Includes AC-3 &amp; DTS decoding, audio track switching, a Speaker Test button, Theatre Sound toggle, and seat-based echo &amp; stereo panning.</p>
+          </article>
+
+          <!-- Hall & Seating -->
+          <article class="bento-card reveal">
+            <span class="card-tag">HALL LAYOUT</span>
+            <h3>Dress Circle &amp; Balcony</h3>
+            <p>Interactive seat map covering the main hall, raised side areas, and upper Balcony. Toggle other people in the hall, or click Stand up &amp; walk anytime.</p>
+          </article>
+
+          <!-- Lighting & Show Controls -->
+          <article class="bento-card reveal">
+            <span class="card-tag">ATMOSPHERE</span>
+            <h3>Lights &amp; Interval</h3>
+            <p>Cycle house lights between On, Dim, and Off. Includes an optional Interval break, 360° view toggle, and Full screen mode.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- EXACT CONTROLS -->
+    <section class="section section-alt" id="controls">
+      <div class="container">
+        <div class="controls-panel reveal">
+          <div class="controls-copy">
+            <p class="mono-kicker">03 · PROJECT CONTROLS</p>
+            <h2>Built-In Keyboard &amp; Mouse Controls</h2>
+            <p>
+              The main keyboard and mouse controls in Krishna Cinema.
+            </p>
+          </div>
+
+          <div class="key-grid">
+            <div class="key-item">
+              <div class="keycaps"><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
+              <span>Walk in street, lobby &amp; hall</span>
+            </div>
+            <div class="key-item">
+              <div class="keycaps"><kbd>Drag</kbd><kbd>R</kbd></div>
+              <span>Look around / 360° view</span>
+            </div>
+            <div class="key-item">
+              <div class="keycaps"><kbd>Space</kbd><kbd>Click</kbd></div>
+              <span>Play or pause</span>
+            </div>
+            <div class="key-item">
+              <div class="keycaps"><kbd>←</kbd><kbd>→</kbd></div>
+              <span>Seek -10s / +10s (while seated)</span>
+            </div>
+            <div class="key-item">
+              <div class="keycaps"><kbd>F</kbd><kbd>L</kbd><kbd>M</kbd></div>
+              <span>Full screen · Lights · Mute</span>
+            </div>
+            <div class="key-item">
+              <div class="keycaps"><kbd>C</kbd></div>
+              <span>Audience cheer</span>
+            </div>
+            <div class="key-item">
+              <div class="keycaps"><kbd>N</kbd></div>
+              <span>Confetti burst (in hall)</span>
+            </div>
+            <div class="key-item">
+              <div class="keycaps"><kbd>E</kbd><kbd>Enter</kbd></div>
+              <span>Sit in a nearby seat</span>
+            </div>
+            <div class="key-item">
+              <div class="keycaps"><kbd>+</kbd><kbd>-</kbd></div>
+              <span>Zoom in / out</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="section section-cta">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div class="cta-bg" aria-hidden="true"></div>
+          <div class="cta-scrim" aria-hidden="true"></div>
+          <div class="cta-inner">
+            <p class="mono-kicker">READY TO PLAY</p>
+            <h2>Enter Krishna Cinema</h2>
+            <p>Step onto the street outside, visit the lobby, pick your seat, and load your video or audio file.</p>
+            <button class="btn btn-gold btn-lg enter-trigger" type="button">
+              <span>Launch the Theatre</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="brand-text">KRISHNA <strong>CINEMA</strong></span>
+      </div>
+      <p class="footer-note">Virtual 3D Movie Theatre · Street, Lobby, Dress Circle &amp; Balcony</p>
+      <p class="credit">Website designed and built by <strong>Nagaraj</strong><br>&copy; 2026 Nagaraj Pattar. All rights reserved.</p>
+      <a href="#top" class="back-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <aside class="sidecard" id="sidecard" aria-label="About the creator">
+    <button class="sidecard-close" type="button" aria-label="Minimise">&times;</button>
+    <div class="sidecard-who">
+      <img src="photos/author.jpg" alt="" width="52" height="52">
+      <div><strong>Nagaraj Pattar</strong><span>Creator of Krishna Cinema</span></div>
+    </div>
+    <div class="sidecard-links">
+      <a href="https://www.linkedin.com/in/nagarajpattar/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/Nagaraj8475" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </aside>
+  <button class="sidecard-tab" id="sidecard-tab" type="button" aria-label="Show creator card" hidden><img src="photos/author.jpg" alt="" width="52" height="52"></button>
+  <script>
+  (function(){
+    var card=document.getElementById('sidecard'),tab=document.getElementById('sidecard-tab');
+    function set(open){card.classList.toggle('min',!open);tab.hidden=open}
+    card.querySelector('.sidecard-close').onclick=function(){set(false);tab.focus()};
+    tab.onclick=function(){set(true)};
+    if(window.matchMedia('(max-width:700px)').matches)set(false);
+  })();
+  </script>
+
+  <script src="cover.js"></script>
+</body>
+</html>

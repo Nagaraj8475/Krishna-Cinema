@@ -1,0 +1,17 @@
+/* Phones and tablets only (lib/mobile.js adds class "touch"). Computers are not affected. */
+/* --k enlarges the controls when Chrome's "Desktop site" squeezes a wide page onto a small screen */
+html.touch #bar,html.touch #seatmap,html.touch #screens,html.touch #title,html.touch #note,
+html.touch #walk .hint,html.touch #walk .skip,html.touch #walk .wview,html.touch #walk .wplay,html.touch #walk .tix,
+html.touch #walk .pad,html.touch #walk .stand,html.touch #walk .big,html.touch #walk .card,html.touch #walk .pop{zoom:var(--k,1)}
+/* control panel: smaller, scrolls inside, leaves the screen visible */
+html.touch #bar{width:calc(96vw / var(--k,1));max-height:calc(38vh / var(--k,1));overflow-y:auto;overscroll-behavior:contain;bottom:6px}
+html.touch #seatmap{width:calc(96vw / var(--k,1));max-height:calc(80vh / var(--k,1))}
+html.touch #screens{width:min(380px,calc(94vw / var(--k,1)))}
+html.touch #walk .card{width:min(420px,calc(94vw / var(--k,1)));max-height:calc(94vh / var(--k,1))}
+html.touch #walk .card.wide{width:min(940px,calc(96vw / var(--k,1)))}
+html.touch #walk .pad button{touch-action:none;-webkit-touch-callout:none}
+@media (orientation:portrait){html.touch #walk .hint{top:58px}}
+@media (orientation:landscape){
+  html.touch #bar{max-height:calc(46vh / var(--k,1))}
+  html.touch #walk .pad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px)}
+}
