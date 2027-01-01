@@ -2,6 +2,9 @@
 <!-- Krishna Cinema (c) 2026 Nagaraj Pattar. All rights reserved. ID: KC-NP-7Q4X9M2 -->
 <html lang="en">
 <head>
+<script>
+if(!/[?&]from=cover(&|$)/.test(location.search)){location.replace('./index.html');}
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Krishna Cinema</title>
@@ -72,7 +75,7 @@ button:hover{background:#3a303f}
 button.main{background:#a3162a;border-color:#c42a40}
 input[type=range]{accent-color:#e0b45a;cursor:pointer}
 #seek{flex:1;min-width:0}
-#vol,#curve,#tall,#wide,#sur{width:80px}
+#vol,#curve,#tall,#wide,#sur,#corner{width:80px}
 label{display:flex;align-items:center;gap:6px;color:#bbb}
 canvas#screen,#three{touch-action:none}
 #three{position:absolute;inset:0;width:100%;height:100%;display:none;cursor:grab}
@@ -153,6 +156,7 @@ canvas#screen,#three{touch-action:none}
       <button id="track" hidden>Audio 1</button>
       <label>Volume <input id="vol" type="range" min="0" max="1" step="0.05" value="1"></label>
       <label>Curve <input id="curve" type="range" min="0" max="1" step="0.01" value="0.75"></label>
+      <label id="cornerrow" hidden>Corner <input id="corner" type="range" min="0" max="6" step="0.05" value="0.85"><span id="cornerval">14%</span></label>
       <label>Height <input id="tall" type="range" min="0.448" max="2.24" step="0.056" value="1.12"><span id="tallval">100%</span></label>
       <label>Width <input id="wide" type="range" min="0.4" max="1.6" step="0.01" value="1"><span id="wideval">100%</span></label>
       <label>Zoom <input id="zoom" type="range" min="1" max="4" step="0.05" value="1"></label>
@@ -182,11 +186,12 @@ canvas#screen,#three{touch-action:none}
 <script defer src="lib/lite.js?v=1"></script>
 <script defer src="lib/peacock.js"></script>
 <script defer src="lib/photos.js"></script>
-<script defer src="lib/hall.js?v=118"></script>
-<script defer src="lib/view3d.js?v=34"></script>
+<script defer src="lib/hall.js?v=120"></script>
+<script defer src="lib/view3d.js?v=35"></script>
 <script defer src="lib/washroom.js?v=16"></script>
 <script defer src="lib/curtain.js?v=3"></script>
-<script defer src="lib/lobby.js?v=228"></script>
+<script defer src="lib/support.js?v=5"></script>
+<script defer src="lib/lobby.js?v=233"></script>
 <script defer src="lib/cheer.js?v=2"></script>
 <script defer src="lib/subtitles.js"></script>
 <script defer src="lib/crowd.js"></script>

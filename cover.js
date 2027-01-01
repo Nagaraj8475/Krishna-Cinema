@@ -3,7 +3,7 @@
    KRISHNA CINEMA — Cover Page
    Navigates directly to the untouched 3D theatre page (./theatre.html).
    ===================================================================== */
-const THEATRE_URL = "./theatre.html";
+const THEATRE_URL = "./theatre.html?from=cover";
 
 // 1. Sticky Navbar
 const navbar = document.getElementById("navbar");
